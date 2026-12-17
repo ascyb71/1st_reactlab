@@ -1,0 +1,44 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+const commandesSlice = createSlice({
+  // 1. Le nom : il sert de préfixe aux actions ("commandes/ajouterCommande")
+  name: "commandes",
+
+  // 2. L'état de départ : aucune commande
+  initialState: {
+    liste: [],
+  },
+
+  // 3. Les reducers : les règles qui modifient l'état
+  reducers: {
+    // Enregistrer une nouvelle commande (la plus récente en premier)
+    ajouterCommande: (state, action) => {
+      state.liste.unshift(action.payload);
+    },
+
+    // Supprimer une commande grâce à son id
+    supprimerCommande: (state, action) => {
+      state.liste = state.liste.filter((c) => c.id !== action.payload);
+    },
+
+    // Supprimer toutes les commandes d'un utilisateur (payload = son login)
+    viderHistorique: (state, action) => {
+      state.liste = state.liste.filter((c) => c.login !== action.payload);
+    },
+
+    // Exercice 1 : passer une commande à "Livrée" (payload = son id)
+    marquerLivree: (state, action) => {
+      const commande = state.liste.find((c) => c.id === action.payload);
+      if (commande) {
+        commande.statut = "Livrée";
+      }
+    },
+  },
+});
+
+// 4. Les actions, fabriquées automatiquement par createSlice
+export const { ajouterCommande, supprimerCommande, viderHistorique, marquerLivree } =
+  commandesSlice.actions;
+
+// 5. Le reducer, qui sera branché dans le store
+export default commandesSlice.reducer;
